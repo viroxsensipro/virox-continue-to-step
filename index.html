@@ -1,176 +1,408 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#050d1b">
-  <title>Virox Sensy Pro</title>
-  <style>
-    :root {
-      --accent: #08d9e8;
-      --accent-2: #00e0c2;
-      --panel: #0d1e31;
-      --muted: #91a5bb;
-      --line: #29445f;
-      --bg: #050d1b;
-      --white: #f2f6ff;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      padding: 34px 18px 28px;
-      background: var(--bg);
-      color: var(--white);
-      font-family: "Courier New", monospace;
-      display: flex;
-      justify-content: center;
-    }
-    .page { width: min(100%, 640px); }
-    header { text-align: center; padding: 0 0 46px; }
-    .logo {
-      width: 142px; height: 142px; margin: 0 auto 30px;
-      border: 1px solid #31516d;
-      border-radius: 50%;
-      display: grid; place-items: center;
-      box-shadow: 0 0 24px #00f58a25, inset 0 0 18px #00f58a12;
-      font-family: Arial, sans-serif;
-      font-size: 76px;
-      font-weight: 800;
-      color: var(--green);
-      letter-spacing: -8px;
-      padding-right: 8px;
-    }
-    h1 {
-      margin: 0;
-      font-size: clamp(30px, 7vw, 43px);
-      letter-spacing: 3px;
-      font-weight: 700;
-    }
-    .subtitle {
-      margin-top: 14px;
-      color: #91a5bb;
-      letter-spacing: 4px;
-      font-size: 14px;
-    }
-    .progress {
-      display: flex; align-items: center; gap: 15px;
-      margin: 8px 25px 48px;
-      color: #91a5bb;
-      letter-spacing: 2px;
-      font-size: 14px;
-    }
-    .step, .check {
-      flex: 0 0 48px; height: 48px; border-radius: 50%;
-      display: grid; place-items: center;
-      border: 3px solid var(--green);
-      color: var(--green); font-size: 20px;
-    }
-    .check { border-color: #31516d; color: #f2f6ff; font-family: Arial,sans-serif; }
-    .bar { height: 3px; background: #31516d; flex: 1; }
-    .panel {
-      border: 1px solid #087b4c;
-      border-radius: 48px;
-      background: var(--panel);
-      padding: 42px 32px 38px;
-      box-shadow: 0 16px 45px #0008;
-    }
-    h2 {
-      margin: 0 0 28px;
-      font-size: clamp(25px, 6vw, 32px);
-      letter-spacing: 1px;
-    }
-    .intro {
-      color: #91a5bb;
-      line-height: 1.9;
-      letter-spacing: 1px;
-      font-size: 15px;
-      margin-bottom: 34px;
-    }
-    ul { list-style: none; padding: 0; margin: 0 0 38px; }
-    li {
-      display: flex; gap: 17px; align-items: baseline;
-      color: #91a5bb; letter-spacing: 1px;
-      margin: 0 0 23px; line-height: 1.5;
-    }
-    li::before {
-      content: "➜"; color: var(--accent);
-      font-family: Arial, sans-serif; font-size: 22px;
-    }
-    .notice {
-      border: 1px solid #35475d;
-      border-radius: 22px;
-      background: #171b22;
-      padding: 22px 20px;
-      margin-bottom: 34px;
-      display: flex; gap: 16px;
-      color: #f1c66b;
-      line-height: 1.65;
-    }
-    .notice .symbol { font: 28px Arial,sans-serif; }
-    .notice strong {
-      display: block; letter-spacing: 1px; margin-bottom: 5px;
-    }
-    .notice p { margin: 0; color: #91a5bb; font-size: 13px; }
-    .continue {
-      display: block; width: 100%; border: 0;
-      border-radius: 30px; padding: 23px 14px;
-      background: linear-gradient(100deg, #08c9e8, #00dfbd); color: #061326;
-      font: 800 19px Arial,sans-serif;
-      letter-spacing: 1px; text-decoration: none;
-      text-align: center;
-      box-shadow: 0 8px 26px #00cfe52b;
-      transition: transform .15s ease, filter .15s ease;
-    }
-    .continue:hover { filter: brightness(1.08); transform: translateY(-1px); }
-    .continue:focus-visible { outline: 3px solid white; outline-offset: 4px; }
-    @media (max-width: 420px) {
-      body { padding: 26px 14px 22px; }
-      .panel { padding: 34px 22px 28px; border-radius: 38px; }
-      .progress { margin-left: 10px; margin-right: 10px; gap: 10px; }
-      .subtitle { letter-spacing: 3px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050d1b">
+<title>VIROX SENSY PRO</title>
+
+<style>
+:root {
+  --accent: #08d9e8;
+  --accent-2: #00e0c2;
+  --green: #00e0c2;
+  --panel: #0d1e31;
+  --muted: #91a5bb;
+  --line: #29445f;
+  --bg: #050d1b;
+  --white: #f2f6ff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 34px 18px 28px;
+  background: var(--bg);
+  color: var(--white);
+  font-family: "Courier New", monospace;
+  display: flex;
+  justify-content: center;
+}
+
+.page { width: min(100%, 640px); }
+
+header {
+  text-align: center;
+  padding: 0 0 46px;
+}
+
+.logo {
+  width: 142px;
+  height: 142px;
+  margin: 0 auto 30px;
+  border: 1px solid #31516d;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 24px #00f58a25,
+              inset 0 0 18px #00f58a12;
+  font-family: Arial, sans-serif;
+  font-size: 76px;
+  font-weight: 800;
+  color: var(--green);
+  letter-spacing: -8px;
+  padding-right: 8px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(30px, 7vw, 43px);
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+.subtitle {
+  margin-top: 14px;
+  color: #91a5bb;
+  letter-spacing: 4px;
+  font-size: 14px;
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 8px 25px 48px;
+  color: #91a5bb;
+  letter-spacing: 2px;
+  font-size: 14px;
+}
+
+.step, .check {
+  flex: 0 0 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--green);
+  color: var(--green);
+  font-size: 20px;
+}
+
+.check {
+  border-color: #31516d;
+  color: #f2f6ff;
+  font-family: Arial, sans-serif;
+}
+
+.bar {
+  height: 3px;
+  background: #31516d;
+  flex: 1;
+}
+
+.panel {
+  border: 1px solid #087b4c;
+  border-radius: 48px;
+  background: var(--panel);
+  padding: 42px 32px 38px;
+  box-shadow: 0 16px 45px #0008;
+}
+
+h2 {
+  margin: 0 0 28px;
+  font-size: clamp(25px, 6vw, 32px);
+  letter-spacing: 1px;
+}
+
+.intro {
+  color: #91a5bb;
+  line-height: 1.9;
+  letter-spacing: 1px;
+  font-size: 15px;
+  margin-bottom: 34px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 38px;
+}
+
+li {
+  display: flex;
+  gap: 17px;
+  align-items: baseline;
+  color: #91a5bb;
+  letter-spacing: 1px;
+  margin: 0 0 23px;
+  line-height: 1.5;
+}
+
+li::before {
+  content: "➜";
+  color: var(--accent);
+  font-family: Arial, sans-serif;
+  font-size: 22px;
+}
+
+.notice {
+  border: 1px solid #35475d;
+  border-radius: 22px;
+  background: #171b22;
+  padding: 22px 20px;
+  margin-bottom: 34px;
+  display: flex;
+  gap: 16px;
+  color: #f1c66b;
+  line-height: 1.65;
+}
+
+.notice .symbol {
+  font: 28px Arial, sans-serif;
+}
+
+.notice strong {
+  display: block;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+
+.notice p {
+  margin: 0;
+  color: #91a5bb;
+  font-size: 13px;
+}
+
+.continue {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 30px;
+  padding: 23px 14px;
+  background: linear-gradient(100deg, #08c9e8, #00dfbd);
+  color: #061326;
+  font: 800 19px Arial, sans-serif;
+  letter-spacing: 1px;
+  text-decoration: none;
+  text-align: center;
+  box-shadow: 0 8px 26px #00cfe52b;
+  transition: transform .15s ease, filter .15s ease;
+  cursor: pointer;
+}
+
+.continue:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.continue:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+
+.continue:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+#linkStatus {
+  text-align: center;
+  color: #91a5bb;
+  margin: 18px 0 0;
+  font-size: 12px;
+  line-height: 1.7;
+  letter-spacing: .5px;
+}
+
+@media (max-width: 420px) {
+  body { padding: 26px 14px 22px; }
+
+  .panel {
+    padding: 34px 22px 28px;
+    border-radius: 38px;
+  }
+
+  .progress {
+    margin-left: 10px;
+    margin-right: 10px;
+    gap: 10px;
+  }
+
+  .subtitle { letter-spacing: 3px; }
+}
+</style>
 </head>
+
 <body>
-  <main class="page">
-    <header>
-      <div class="logo" aria-hidden="true">V</div>
-      <h1>VIROX SENSY PRO</h1>
-      <div class="subtitle">SECURE ACCESS KEY SERVER</div>
-    </header>
+<main class="page">
 
-    <div class="progress" aria-label="Step 1 of 1">
-      <div class="step">1</div>
-      <span>STEP 1 OF 1</span>
-      <div class="bar"></div>
-      <div class="check" aria-hidden="true">✓</div>
-    </div>
+<header>
+  <div class="logo" aria-hidden="true">V</div>
+  <h1>VIROX SENSY PRO</h1>
+  <div class="subtitle">SECURE ACCESS KEY SERVER</div>
+</header>
 
-    <section class="panel">
-      <h2>Generate Your Access Key</h2>
-      <p class="intro">
-        Request your Virox Sensy Pro access page. Tap below to continue.
+<div class="progress" aria-label="Step 1 of 1">
+  <div class="step">1</div>
+  <span>STEP 1 OF 1</span>
+  <div class="bar"></div>
+  <div class="check" aria-hidden="true">✓</div>
+</div>
+
+<section class="panel">
+
+  <h2>Generate Your Access Key</h2>
+
+  <p class="intro">
+    Request your Virox Sensy Pro access page.
+    Tap below to continue.
+  </p>
+
+  <ul>
+    <li>One-step continuation</li>
+    <li>Virox Sensy Pro</li>
+    <li>Opens the destination page</li>
+  </ul>
+
+  <div class="notice" role="note">
+    <div class="symbol" aria-hidden="true">⚠️</div>
+    <div>
+      <strong>Security Notice</strong>
+      <p>
+        Only continue if you trust the destination website.
+        This page does not create, verify, or store access keys.
       </p>
+    </div>
+  </div>
 
-      <ul>
-        <li>One-step continuation</li>
-        <li>Virox Sensy Pro</li>
-        <li>Opens the destination page</li>
-      </ul>
+  <button class="continue" id="continueBtn" type="button" disabled>
+    CONNECTING...
+  </button>
 
-      <div class="notice" role="note">
-        <div class="symbol" aria-hidden="true">⚠️</div>
-        <div>
-          <strong>Security Notice</strong>
-          <p>Only continue if you trust the destination website. This page does not create, verify, or store access keys.</p>
-        </div>
-      </div>
+  <p id="linkStatus" aria-live="polite">
+    Connecting to secure link server...
+  </p>
 
-      <a class="continue" href="https://vplink.in/TzLjCr" target="_blank" rel="noopener noreferrer">
-        CONTINUE TO STEP →
-      </a>
-    </section>
-  </main>
+</section>
+</main>
+
+<script>
+"use strict";
+
+const ROTATION_API =
+"https://virox-link-rotation.ayashsirimusic09.workers.dev/api/next";
+
+const DEVICE_KEY = "virox_rotation_device_id";
+
+const button = document.getElementById("continueBtn");
+const statusText = document.getElementById("linkStatus");
+
+let assignedLink = null;
+let loading = false;
+
+function getDeviceId() {
+  let id = localStorage.getItem(DEVICE_KEY);
+
+  if (!id) {
+    if (crypto.randomUUID) {
+      id = crypto.randomUUID();
+    } else {
+      id = "device-" +
+        Date.now().toString(36) +
+        Math.random().toString(36).slice(2);
+    }
+
+    localStorage.setItem(DEVICE_KEY, id);
+  }
+
+  return id;
+}
+
+async function loadRotationLink() {
+  if (loading) return;
+
+  loading = true;
+  button.disabled = true;
+  button.textContent = "LOADING YOUR LINK...";
+  statusText.textContent = "Getting your assigned link...";
+
+  try {
+    const response = await fetch(ROTATION_API, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        device_id: getDeviceId()
+      })
+    });
+
+    let data;
+
+    try {
+      data = await response.json();
+    } catch {
+      throw new Error("Invalid server response");
+    }
+
+    const nextLink =
+      data.url ||
+      data.link ||
+      data.vplink ||
+      data.current_link;
+
+    if (!response.ok || !data.success || !nextLink) {
+      throw new Error(data.message || "Link unavailable");
+    }
+
+    const parsedLink = new URL(nextLink);
+
+    if (
+      parsedLink.protocol !== "https:" ||
+      parsedLink.hostname !== "vplink.in"
+    ) {
+      throw new Error("Invalid destination link");
+    }
+
+    assignedLink = parsedLink.href;
+
+    button.disabled = false;
+    button.textContent = "CONTINUE TO STEP →";
+
+    statusText.textContent =
+      "Your secure link is ready. Tap Continue to open.";
+
+  } catch (error) {
+    console.error("Rotation error:", error);
+
+    assignedLink = null;
+    button.disabled = true;
+    button.textContent = "LINK UNAVAILABLE";
+
+    statusText.textContent =
+      "Unable to connect. Please refresh and try again.";
+
+  } finally {
+    loading = false;
+  }
+}
+
+button.addEventListener("click", function() {
+  if (!assignedLink || button.disabled) return;
+
+  window.open(
+    assignedLink,
+    "_blank",
+    "noopener,noreferrer"
+  );
+});
+
+loadRotationLink();
+</script>
+
 </body>
 </html>
