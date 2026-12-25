@@ -265,7 +265,7 @@ li::before {
   <ul>
     <li>One-step continuation</li>
     <li>Virox Sensy Pro</li>
-    <li>Opens the destination page</li>
+    <li>Opens your assigned secure link</li>
   </ul>
 
   <div class="notice" role="note">
@@ -274,17 +274,17 @@ li::before {
       <strong>Security Notice</strong>
       <p>
         Only continue if you trust the destination website.
-        This page does not create, verify, or store access keys.
+        Your assigned link is retrieved from the secure rotation server.
       </p>
     </div>
   </div>
 
-  <button class="continue" id="continueBtn" type="button" disabled>
-    CONNECTING...
+  <button class="continue" id="continueBtn" type="button">
+    CONTINUE TO STEP →
   </button>
 
   <p id="linkStatus" aria-live="polite">
-    Connecting to secure link server...
+    Tap Continue to get your assigned link.
   </p>
 
 </section>
@@ -294,14 +294,13 @@ li::before {
 "use strict";
 
 const ROTATION_API =
-"https://virox-link-rotation.ayashsirimusic09.workers.dev/api/next";
+  "https://virox-link-rotation.ayashsirimusic09.workers.dev/api/next";
 
 const DEVICE_KEY = "virox_rotation_device_id";
 
 const button = document.getElementById("continueBtn");
 const statusText = document.getElementById("linkStatus");
 
-let assignedLink = null;
 let loading = false;
 
 function getDeviceId() {
@@ -322,13 +321,41 @@ function getDeviceId() {
   return id;
 }
 
-async function loadRotationLink() {
+function getValidVPLink(data) {
+  const candidates = [
+    data.url,
+    data.link,
+    data.vplink,
+    data.current_link
+  ];
+
+  for (const candidate of candidates) {
+    if (typeof candidate !== "string") continue;
+
+    try {
+      const parsed = new URL(candidate);
+
+      if (
+        parsed.protocol === "https:" &&
+        parsed.hostname === "vplink.in"
+      ) {
+        return parsed.href;
+      }
+    } catch {
+      // Try the next response field.
+    }
+  }
+
+  return null;
+}
+
+async function continueToStep() {
   if (loading) return;
 
   loading = true;
   button.disabled = true;
-  button.textContent = "LOADING YOUR LINK...";
-  statusText.textContent = "Getting your assigned link...";
+  button.textContent = "GETTING YOUR LINK...";
+  statusText.textContent = "Connecting to secure rotation server...";
 
   try {
     const response = await fetch(ROTATION_API, {
@@ -341,67 +368,50 @@ async function loadRotationLink() {
       })
     });
 
-    let data;
+    const data = await response.json().catch(() => null);
 
-    try {
-      data = await response.json();
-    } catch {
-      throw new Error("Invalid server response");
+    if (!response.ok) {
+      throw new Error(
+        data?.error ||
+        data?.message ||
+        "Rotation server error: " + response.status
+      );
     }
 
-    const nextLink =
-      data.url ||
-      data.link ||
-      data.vplink ||
-      data.current_link;
-
-    if (!response.ok || !data.success || !nextLink) {
-      throw new Error(data.message || "Link unavailable");
+    if (!data || data.success !== true) {
+      throw new Error(
+        data?.error ||
+        data?.message ||
+        "No active rotation link available."
+      );
     }
 
-    const parsedLink = new URL(nextLink);
+    const nextLink = getValidVPLink(data);
 
-    if (
-      parsedLink.protocol !== "https:" ||
-      parsedLink.hostname !== "vplink.in"
-    ) {
-      throw new Error("Invalid destination link");
+    if (!nextLink) {
+      throw new Error("No valid VPLink received from server.");
     }
 
-    assignedLink = parsedLink.href;
+    statusText.textContent = "Opening your assigned link...";
 
-    button.disabled = false;
-    button.textContent = "CONTINUE TO STEP →";
-
-    statusText.textContent =
-      "Your secure link is ready. Tap Continue to open.";
+    // Same-tab navigation avoids popup blockers.
+    window.location.assign(nextLink);
 
   } catch (error) {
-    console.error("Rotation error:", error);
+    console.error("VIROX Rotation Error:", error);
 
-    assignedLink = null;
-    button.disabled = true;
-    button.textContent = "LINK UNAVAILABLE";
+    button.disabled = false;
+    button.textContent = "RETRY CONTINUE →";
 
     statusText.textContent =
-      "Unable to connect. Please refresh and try again.";
+      error.message || "Unable to connect. Please try again.";
 
   } finally {
     loading = false;
   }
 }
 
-button.addEventListener("click", function() {
-  if (!assignedLink || button.disabled) return;
-
-  window.open(
-    assignedLink,
-    "_blank",
-    "noopener,noreferrer"
-  );
-});
-
-loadRotationLink();
+button.addEventListener("click", continueToStep);
 </script>
 
 </body>
